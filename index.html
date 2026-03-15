@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Dash Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <!-- HUD: Displays live stats -->
+        <div id="hud">
+            <div class="stat-box">Score: <span id="current-score">0</span></div>
+            <div id="shield-stat" class="stat-box hidden"><span class="shield-indicator">SHIELD ACTIVE</span></div>
+            <div class="stat-box">Total: <span id="total-bank">0</span></div>
+        </div>
+
+        <!-- Start Screen: Initial Landing -->
+        <div id="start-screen" class="overlay">
+            <h1>NEON DASH</h1>
+            <p class="score-display">Can you survive the speed?</p>
+            <button id="start-btn">Initialize</button>
+        </div>
+
+        <!-- Game Over / Shop Screen -->
+        <div id="game-over-screen" class="overlay hidden">
+            <h1 style="color: var(--neon-pink);">DEFEAT</h1>
+            <p id="final-score-text" class="score-display">Score: 0</p>
+            
+            <div id="shop-container">
+                <div class="shop-title">Upgrades Shop</div>
+                <div class="shop-item">
+                    <div class="item-info">
+                        <span class="item-name">Shrink (Smaller Hitbox)</span>
+                        <span class="item-cost">Cost: 200</span>
+                    </div>
+                    <button class="buy-btn" data-item="shrink" data-cost="200">Buy</button>
+                </div>
+                <div class="shop-item">
+                    <div class="item-info">
+                        <span class="item-name">Agility (Fast Move)</span>
+                        <span class="item-cost">Cost: 350</span>
+                    </div>
+                    <button class="buy-btn" data-item="agility" data-cost="350">Buy</button>
+                </div>
+                <div class="shop-item">
+                    <div class="item-info">
+                        <span class="item-name">Shield (1-hit protection)</span>
+                        <span class="item-cost">Cost: 500</span>
+                    </div>
+                    <button class="buy-btn" data-item="shield" data-cost="500">Buy</button>
+                </div>
+            </div>
+
+            <button id="restart-btn" style="margin-top: 20px; border-color: var(--neon-green);">Next Round</button>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- Link to external game logic -->
+    <script src="game.js"></script>
+</body>
+</html>
